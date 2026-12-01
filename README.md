@@ -1,0 +1,2 @@
+# elokuvapalveluiden_hintalaskuri
+Linux-projekti elokuvien hinnoista suoratoistopalveluissa

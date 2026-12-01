@@ -1,0 +1,26 @@
+[
+    {
+        "id": 1,
+        "title": "Blade Runner (1982)",
+        "imdb_score": 8.1,
+        "service": "Amazon Prime",
+        "monthly_price": 6.99,
+        "note": "Scifi-klassikko. Voi myös vuokrata noin 4 euron hintaan Amazon Prime Videossa tai TeliaPlayssa."
+    },
+    {
+        "id": 2,
+        "title": "The Fifth Element (1997)",
+        "imdb_score": 7.6,
+        "service": "Viaplay",
+        "monthly_price": 8.99,
+        "note": "Bruce Willistä scifi-sekoilussa. Voi myös vuokrata noin 4 euron hintaan Amazon Prime Videosta."
+    },
+    {
+        "id": 3,
+        "title": "Scarface (1983)",
+        "imdb_score": 8.3,
+        "service": "Netflix",
+        "monthly_price": 9.49,
+        "note": "Väkivaltainen rikosdraama. Voi myös vuokrata TeliaPlaystä tai Elisa Viihteestä noin 4 euron hintaan."
+    }
+]

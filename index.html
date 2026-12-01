@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <title>Leffahinta-laskuri</title>
+    <meta charset="utf-8">
+    <style>
+        /* Värit muuttujina */
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #333333;
+            --box-bg: #f0f0f0;
+            --accent: #007bff;
+        }
+
+        /* Tumman tilan värit */
+        body.dark-mode {
+            --bg-color: #1a1a1a;
+            --text-color: #e0e0e0;
+            --box-bg: #2d2d2d;
+            --accent: #375a7f;
+        }
+
+        body { 
+            background-color: var(--bg-color); 
+            color: var(--text-color);
+            font-family: sans-serif; 
+            line-height: 1.6; 
+            max-width: 600px; 
+            margin: 40px auto; 
+            padding: 20px;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .info-box { 
+            background: var(--box-bg); 
+            border: 1px solid #444; 
+            padding: 10px; 
+            margin: 10px 0; 
+            display: none; 
+            border-radius: 5px;
+        }
+
+        .movie-item { margin-bottom: 15px; border-bottom: 1px solid #444; padding-bottom: 10px; }
+
+        /* Painikkeiden tyylit */
+        button {
+            padding: 8px 15px;
+            cursor: pointer;
+            border-radius: 5px;
+            border: 1px solid #555;
+            background: var(--accent);
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        #theme-toggle {
+            float: right;
+            background: #555;
+        }
+    </style>
+</head>
+<body>
+    <button id="theme-toggle" onclick="toggleTheme()">🌙 Pimeä tila</button>
+    <h1>Mitä haluat katsoa?</h1>
+    <div id="services-list"></div>
+    <br>
+    <button onclick="calculatePrice()" style="width: 100%; padding: 15px;">Laske hinta</button>
+    <h2 id="result"></h2>
+
+    <script>
+        // Teeman vaihto
+        function toggleTheme() {
+            const body = document.body;
+            body.classList.toggle('dark-mode');
+            const btn = document.getElementById('theme-toggle');
+            if (body.classList.contains('dark-mode')) {
+                btn.innerText = "☀️ Vaalea tila";
+            } else {
+                btn.innerText = "🌙 Pimeä tila";
+            }
+        }
+
+        // Haetaan data
+        fetch('/api/services')
+            .then(response => response.json())
+            .then(data => {
+                const list = document.getElementById('services-list');
+                data.forEach(s => {
+                    list.innerHTML += `
+                        <div class="movie-item">
+                            <input type="checkbox" class="service-check" value="${s.monthly_price}"> 
+                            <strong>${s.title}</strong> (${s.service}) - ${s.monthly_price}€
+                            <button onclick="toggleInfo('info-${s.id}')">INFO</button>
+                            <div id="info-${s.id}" class="info-box">${s.note || s.description}</div>
+                        </div>
+                    `;
+                });
+            });
+
+        function toggleInfo(id) {
+            const allBoxes = document.querySelectorAll('.info-box');
+            const targetBox = document.getElementById(id);
+            const isAlreadyOpen = targetBox.style.display === 'block';
+            allBoxes.forEach(box => box.style.display = 'none');
+            if (!isAlreadyOpen) targetBox.style.display = 'block';
+        }
+
+        function calculatePrice() {
+            const checks = document.querySelectorAll('.service-check:checked');
+            let total = 0;
+            checks.forEach(c => total += parseFloat(c.value));
+            document.getElementById('result').innerText = "Yhteensä: " + total.toFixed(2) + " €/kk";
+        }
+    </script>
+</body>
+</html>
